@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ .title }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #22c55e;
+        }
+
+        .header {
+            background: #0f172a;
+            color: #22c55e;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .menu {
+            background: #111827;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .menu a {
+            color: #94a3b8;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .menu a.active {
+            color: #22c55e;
+        }
+
+        .container {
+            min-height: calc(100vh - 110px);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .title {
+            font-size: 30px;
+            color: white;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #ecfdf5;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        form {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            border: 2px solid #14532d;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        button {
+            border-radius: 12px;
+            background: #0f172a;
+            color: white;
+            padding: 13px 18px;
+            border: 2px solid #052e16;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            border: 3px solid #14532d;
+            box-shadow: 0 6px 10px rgba(5, 46, 22, 0.22);
+        }
+
+        .avatar {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #bbf7d0;
+            border: 3px solid #16a34a;
+            margin-bottom: 12px;
+        }
+
+        .avatar span {
+            font-size: 34px;
+            font-weight: 900;
+            color: #14532d;
+            text-transform: uppercase;
+        }
+
+        .profile-name {
+            font-size: 23px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .online {
+            color: #16a34a;
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .status {
+            color: #334155;
+            font-size: 16px;
+            line-height: 22px;
+            margin: 18px 0;
+        }
+
+        .power-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .power-label {
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .power-value {
+            color: #14532d;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .friend-progress {
+            width: 100%;
+            height: 18px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .friend-progress::-webkit-progress-bar {
+            background: #dcfce7;
+            border-radius: 999px;
+        }
+
+        .friend-progress::-webkit-progress-value {
+            background: #16a34a;
+            border-radius: 999px;
+        }
+
+        .chat-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 14px;
+            border-radius: 18px;
+            border: 3px solid #14532d;
+            background: #f8fafc;
+        }
+
+        .chat-title {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            max-width: 86%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .friend {
+            background: #dcfce7;
+            color: #0f172a;
+        }
+
+        .me {
+            margin-left: auto;
+            background: #0f172a;
+            color: white;
+        }
+
+        .home-link {
+            color: white;
+            border: 2px solid #1d4ed8;
+            background: #2563eb;
+            border-radius: 12px;
+            width: 220px;
+            text-align: center;
+            padding: 10px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    искать друга/знакомого
+</div>
+
+<div class="menu">
+    <a href="/">Главная</a>
+    <a class="active" href="/search">Искать друга</a>
+</div>
+
+<div class="container">
+
+    <div class="title">NurlanBook Radar</div>
+    <div class="subtitle">Найди друга и узнай его секретный вайб</div>
+
+    <form action="/search" method="get">
+        <input
+            type="text"
+            name="name"
+            placeholder="введи имя друга"
+            value="{{ .query }}"
+        >
+        <button type="submit">Искать</button>
+    </form>
+
+    <div class="card">
+        <div class="avatar">
+            <span>{{ .person.AvatarLetter }}</span>
+        </div>
+
+        <div class="profile-name">{{ .person.Name }}</div>
+        <div class="online">онлайн {{ .person.OnlineMinutes }} мин назад</div>
+
+        <div class="status">{{ .person.Status }}</div>
+
+        <div class="power-row">
+            <div class="power-label">дружба</div>
+            <div class="power-value">{{ .person.Power }}%</div>
+        </div>
+
+        <progress class="friend-progress" max="100" value="{{ .person.Power }}"></progress>
+    </div>
+
+    <div class="chat-card">
+        <div class="chat-title">чат с {{ .person.Name }}</div>
+
+        <div class="message friend">
+            Привет! Я {{ .person.Name }}. Напиши мне.
+        </div>
+
+        <div class="message me">
+            Привет!
+        </div>
+
+        <div class="message friend">
+            Салам! Как ты?
+        </div>
+    </div>
+
+    <a class="home-link" href="/">на главную страницу</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ .title }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #22c55e;
+        }
+
+        .header {
+            background: #0f172a;
+            color: #22c55e;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .menu {
+            background: #111827;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .menu a {
+            color: #94a3b8;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .menu a.active {
+            color: #22c55e;
+        }
+
+        .container {
+            min-height: calc(100vh - 110px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 20px;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 18px;
+            border: 3px solid #14532d;
+            background: #f8fafc;
+        }
+
+        .card-title {
+            color: #0f172a;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .arrow {
+            color: #16a34a;
+            font-size: 22px;
+            font-weight: 900;
+            margin: 8px 0;
+        }
+
+        .avatar {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            margin: 10px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #bbf7d0;
+            border: 3px solid #16a34a;
+        }
+
+        .avatar span {
+            color: #14532d;
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .profile-text {
+            color: #0f172a;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .button {
+            width: 100%;
+            max-width: 360px;
+            display: block;
+            text-align: center;
+            padding: 13px;
+            border-radius: 12px;
+            border: 2px solid #052e16;
+            background: #0f172a;
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    ДОБРО ПОЖАЛОВАТЬ В NurlanBook
+</div>
+
+<div class="menu">
+    <a class="active" href="/">Главная</a>
+    <a href="/search">Искать друга</a>
+</div>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="card-title">мой профиль</div>
+        <div class="arrow">v</div>
+
+        <div class="avatar">
+            <span>{{ .profile.AvatarLetter }}</span>
+        </div>
+
+        <p class="profile-text">имя: {{ .profile.Name }}</p>
+        <p class="profile-text">статус: {{ .profile.Status }}</p>
+        <p class="profile-text">друзей найдено: {{ .profile.FriendsFound }}</p>
+    </div>
+
+    <a class="button" href="/search">искать людей</a>
+</div>
+
+</body>
+</html>
